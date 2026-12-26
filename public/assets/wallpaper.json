@@ -1,43 +1,40 @@
 {
-  "id": "67f1adc88aebf321a6cc3211",
+  "id": "66aa48c4d87521730eaf33e5",
   "file": "assets/wallpaper.avif",
   "source": {
     "api": "https://api.nekosia.cat/api/v1/images/catgirl",
-    "pixiv": "https://www.pixiv.net/en/artworks/128996852",
-    "direct": "https://i.pximg.net/img-original/img/2025/04/06/00/00/17/128996852_p0.png"
+    "pixiv": "https://www.pixiv.net/en/artworks/69568638",
+    "direct": "https://i.pximg.net/img-original/img/2018/07/07/00/26/01/69568638_p0.png"
   },
   "artist": {
-    "username": "まふゆ",
-    "profile": "https://www.pixiv.net/en/users/5229572"
+    "username": "ana",
+    "profile": "https://www.pixiv.net/en/users/654238"
   },
-  "copyright": "Copyright 2025 © by まふゆ. All Rights Reserved.",
+  "copyright": "Copyright 2018 © by ana. All Rights Reserved.",
   "tags": [
     "catgirl",
     "cat-ears",
     "animal-ears",
+    "vtuber",
+    "tail",
     "cute",
     "young-girl",
-    "cherry-blossom",
-    "lying-down",
-    "purple-eyes",
-    "sakura",
-    "skirt",
-    "uniform"
+    "natori-sana"
   ],
-  "seedColor": "#E0C7CA",
+  "seedColor": "#E14755",
   "gradientColors": [
-    "#E0C7CA",
-    "#5C4B98",
-    "#A17E9D"
+    "#E14755",
+    "#C3C0CB",
+    "#FEDDC3"
   ],
   "theme": {
     "variant": "NEUTRAL",
     "spec": "2025"
   },
-  "fetchedAt": "2026-12-26T08:50:16.699Z",
+  "fetchedAt": "2026-12-26T12:39:42.396Z",
   "wallpaper": {
     "format": "avif",
-    "bytes": 110450,
-    "fromUrl": "https://cdn.nekosia.cat/images/catgirl/67f1adc88aebf321a6cc3211-compressed.jpg"
+    "bytes": 100214,
+    "fromUrl": "https://cdn.nekosia.cat/images/catgirl/66aa48c4d87521730eaf33e5-compressed.jpg"
   }
 }
