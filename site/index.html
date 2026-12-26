@@ -206,6 +206,24 @@
       </main>
     </div>
   </div>
+  <script>
+    (() => {
+      const tabs = document.querySelector('.tabs');
+      if (!tabs) return;
+      const update = () => {
+        if (window.matchMedia('(width > 820px)').matches) {
+          tabs.classList.remove('is-stuck');
+          return;
+        }
+        const top = parseFloat(getComputedStyle(tabs).top) || 0;
+        const stuck = window.scrollY > 0 && tabs.getBoundingClientRect().top <= top + 0.5;
+        tabs.classList.toggle('is-stuck', stuck);
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
   <audio data-music-audio preload="none"></audio>
   <script src="snow.js" defer></script>
   <script type="module" src="music.js"></script>
