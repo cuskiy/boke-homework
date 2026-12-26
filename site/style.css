@@ -429,10 +429,10 @@ body:has(#tab-credits:checked) #credits {
 
 .site-share-title::before {
   content: "";
-  inline-size: 14px;
-  block-size: 2px;
-  border-radius: 2px;
+  inline-size: 15px;
+  aspect-ratio: 64 / 48;
   background: var(--accent);
+  mask: url("assets/bow.svg") center / contain no-repeat;
 }
 
 .site-share {
@@ -816,20 +816,27 @@ body:has(#tab-credits:checked) #credits {
 
 .music-now {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 20px;
   align-items: center;
-  padding: 18px;
+  padding: 20px;
   border-radius: var(--radius);
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 62%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 65%),
+    var(--panel);
+  transition: background 300ms ease;
+}
+
+.music-app[data-playing] .music-now {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 25%, transparent), transparent 68%),
     var(--panel);
 }
 
 .music-cover-wrap {
-  inline-size: 96px;
-  block-size: 96px;
-  border-radius: 14px;
+  inline-size: 108px;
+  block-size: 108px;
+  border-radius: 16px;
   overflow: hidden;
   background: color-mix(in srgb, var(--md-sys-color-surface) 30%, transparent);
 }
@@ -855,22 +862,23 @@ body:has(#tab-credits:checked) #credits {
 }
 
 .music-state {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   color: var(--accent);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .music-now-title {
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.4;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .music-now-artist {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--ink-soft);
   font-size: 0.82rem;
   line-height: 1.5;
@@ -978,15 +986,15 @@ body:has(#tab-credits:checked) #credits {
 }
 
 .music-play {
-  inline-size: 42px;
-  block-size: 42px;
+  inline-size: 44px;
+  block-size: 44px;
   background: var(--accent);
   color: var(--on-accent);
 }
 
 .music-play svg {
-  inline-size: 18px;
-  block-size: 18px;
+  inline-size: 19px;
+  block-size: 19px;
 }
 
 .music-play:hover {
@@ -1225,7 +1233,9 @@ body:has(#tab-credits:checked) #credits {
     scrollbar-width: none;
     scroll-snap-type: x proximity;
     border-radius: var(--radius) var(--radius) 0 0;
-    background: color-mix(in srgb, var(--md-sys-color-primary) 5%, var(--glass-bg));
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--md-sys-color-primary) 3%, var(--glass-bg)),
+      var(--glass-bg));
   }
 
   .tab {
@@ -1306,15 +1316,15 @@ body:has(#tab-credits:checked) #credits {
   }
 
   .music-now {
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 12px;
-    padding: 14px;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
   }
 
   .music-cover-wrap {
-    inline-size: 72px;
-    block-size: 72px;
-    border-radius: 11px;
+    inline-size: 76px;
+    block-size: 76px;
+    border-radius: 12px;
   }
 
   .music-list {
