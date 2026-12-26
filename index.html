@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="记录动画、音乐和日常的小角落。">
+  <title>Alice 的次元洞</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 标签页用隐藏的 radio + CSS :checked 切换，不需要 JS。 -->
+  <input class="state" type="radio" name="tab" id="tab-about" checked>
+  <input class="state" type="radio" name="tab" id="tab-posts">
+  <input class="state" type="radio" name="tab" id="tab-links">
+  <input class="state" type="radio" name="tab" id="tab-anime">
+  <input class="state" type="radio" name="tab" id="tab-music">
+  <input class="state" type="radio" name="tab" id="tab-credits">
+
+  <div class="wallpaper" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="站点信息">
+      <div class="profile">
+        <span class="avatar-ring">
+          <img class="avatar" src="assets/avatar.avif" alt="Alice 的头像" width="128" height="128">
+          <span class="bow" aria-hidden="true"></span>
+        </span>
+        <h1 class="site-title">Alice</h1>
+        <p class="site-subtitle">人间有味是清欢</p>
+      </div>
+
+      <span class="wave" aria-hidden="true"></span>
+
+      <nav class="nav" aria-label="页面导航">
+        <label class="nav-item" for="tab-about">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-240v-32q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v32q0 33-23.5 56.5T720-160H240q-33 0-56.5-23.5T160-240Zm80 0h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q560-607 560-640t-23.5-56.5Q513-720 480-720t-56.5 23.5Q400-673 400-640t23.5 56.5Q447-560 480-560t56.5-23.5ZM480-640Zm0 400Z"></path></svg>
+          个人简介
+        </label>
+        <label class="nav-item" for="tab-posts">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M840-136q-8 0-15-3t-13-9l-92-92H320q-33 0-56.5-23.5T240-320v-40h440q33 0 56.5-23.5T760-440v-280h40q33 0 56.5 23.5T880-640v463q0 18-12 29.5T840-136ZM160-473l47-47h393v-280H160v327Zm-40 137q-16 0-28-11.5T80-377v-423q0-33 23.5-56.5T160-880h440q33 0 56.5 23.5T680-800v280q0 33-23.5 56.5T600-440H240l-92 92q-6 6-13 9t-15 3Zm40-184v-280 280Z"></path></svg>
+          日常说说
+        </label>
+        <label class="nav-item" for="tab-links">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M280-280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h120q17 0 28.5 11.5T440-640q0 17-11.5 28.5T400-600H280q-50 0-85 35t-35 85q0 50 35 85t85 35h120q17 0 28.5 11.5T440-320q0 17-11.5 28.5T400-280H280Zm80-160q-17 0-28.5-11.5T320-480q0-17 11.5-28.5T360-520h240q17 0 28.5 11.5T640-480q0 17-11.5 28.5T600-440H360Zm200 160q-17 0-28.5-11.5T520-320q0-17 11.5-28.5T560-360h120q50 0 85-35t35-85q0-50-35-85t-85-35H560q-17 0-28.5-11.5T520-640q0-17 11.5-28.5T560-680h120q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H560Z"></path></svg>
+          友情链接
+        </label>
+        <label class="nav-item" for="tab-anime">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m411-320 223-143q9-6 9-17t-9-17L411-640q-10-7-20.5-1T380-623v286q0 12 10.5 18t20.5-1ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Z"></path></svg>
+          番剧列表
+        </label>
+        <label class="nav-item" for="tab-music">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M287-167q-47-47-47-113t47-113q47-47 113-47 23 0 42.5 5.5T480-418v-382q0-17 11.5-28.5T520-840h160q17 0 28.5 11.5T720-800v80q0 17-11.5 28.5T680-680H560v400q0 66-47 113t-113 47q-66 0-113-47Z"></path></svg>
+          音乐歌单
+        </label>
+        <label class="nav-item" for="tab-credits">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"></path></svg>
+          版权信息
+        </label>
+      </nav>
+
+      <p class="sidebar-foot">© 2026 Alice · LGPL-3.0-only</p>
+    </aside>
+
+    <div class="main">
+      <!-- 窄屏用的横向标签栏；宽屏时隐藏，改用侧栏导航。 -->
+      <nav class="tabs glass" aria-label="博客分区">
+        <label class="tab" for="tab-about">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-240v-32q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v32q0 33-23.5 56.5T720-160H240q-33 0-56.5-23.5T160-240Zm80 0h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q560-607 560-640t-23.5-56.5Q513-720 480-720t-56.5 23.5Q400-673 400-640t23.5 56.5Q447-560 480-560t56.5-23.5ZM480-640Zm0 400Z"></path></svg>
+          个人简介
+        </label>
+        <label class="tab" for="tab-posts">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M840-136q-8 0-15-3t-13-9l-92-92H320q-33 0-56.5-23.5T240-320v-40h440q33 0 56.5-23.5T760-440v-280h40q33 0 56.5 23.5T880-640v463q0 18-12 29.5T840-136ZM160-473l47-47h393v-280H160v327Zm-40 137q-16 0-28-11.5T80-377v-423q0-33 23.5-56.5T160-880h440q33 0 56.5 23.5T680-800v280q0 33-23.5 56.5T600-440H240l-92 92q-6 6-13 9t-15 3Zm40-184v-280 280Z"></path></svg>
+          日常说说
+        </label>
+        <label class="tab" for="tab-links">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M280-280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h120q17 0 28.5 11.5T440-640q0 17-11.5 28.5T400-600H280q-50 0-85 35t-35 85q0 50 35 85t85 35h120q17 0 28.5 11.5T440-320q0 17-11.5 28.5T400-280H280Zm80-160q-17 0-28.5-11.5T320-480q0-17 11.5-28.5T360-520h240q17 0 28.5 11.5T640-480q0 17-11.5 28.5T600-440H360Zm200 160q-17 0-28.5-11.5T520-320q0-17 11.5-28.5T560-360h120q50 0 85-35t35-85q0-50-35-85t-85-35H560q-17 0-28.5-11.5T520-640q0-17 11.5-28.5T560-680h120q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H560Z"></path></svg>
+          友情链接
+        </label>
+        <label class="tab" for="tab-anime">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m411-320 223-143q9-6 9-17t-9-17L411-640q-10-7-20.5-1T380-623v286q0 12 10.5 18t20.5-1ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Z"></path></svg>
+          番剧列表
+        </label>
+        <label class="tab" for="tab-music">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M287-167q-47-47-47-113t47-113q47-47 113-47 23 0 42.5 5.5T480-418v-382q0-17 11.5-28.5T520-840h160q17 0 28.5 11.5T720-800v80q0 17-11.5 28.5T680-680H560v400q0 66-47 113t-113 47q-66 0-113-47Z"></path></svg>
+          音乐歌单
+        </label>
+        <label class="tab" for="tab-credits">
+          <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"></path></svg>
+          版权信息
+        </label>
+      </nav>
+
+      <main class="content glass">
+        <section class="sheet" id="about">
+          <h2>你好，我是 Alice。</h2>
+          <div class="about-intro">
+            <p class="lead">平时写前端，闲下来就看番、听歌，或者鼓捣点小工具。</p>
+            <p>这里是我的个人角落，放一些最近在听的东西、看完的动画，还有一些生活里的小事。更新没什么规律，想写就写。</p>
+            <p>如果你也喜欢这些，欢迎随便看看，也可以去友情链接里找找我常去的几个地方。</p>
+          </div>
+
+          <dl class="about-data">
+            <div class="data-row">
+              <dt>设备</dt>
+              <dd><ul class="data-tags"><li>MacBook Pro 14 (M3 Pro)</li><li>iPhone 15</li><li>iPad Air</li><li>小米 14</li><li>台式机 · R7 7800X3D / RTX 4070</li></ul></dd>
+            </div>
+            <div class="data-row">
+              <dt>系统</dt>
+              <dd><ul class="data-tags"><li>macOS</li><li>iOS / iPadOS</li><li>Windows 11</li><li>HyperOS</li><li>Arch Linux</li></ul></dd>
+            </div>
+            <div class="data-row">
+              <dt>游戏</dt>
+              <dd><ul class="data-tags"><li>Steam</li><li>Nintendo Switch</li><li>Minecraft</li><li>蔚蓝档案</li><li>明日方舟</li><li>osu!</li></ul></dd>
+            </div>
+            <div class="data-row">
+              <dt>常用</dt>
+              <dd><ul class="data-tags"><li>VS Code</li><li>Obsidian</li><li>Figma</li><li>网易云音乐</li><li>Bilibili</li><li>Bangumi</li></ul></dd>
+            </div>
+          </dl>
+        </section>        </section>
+
+        <section class="sheet" id="posts">
+          <div class="moments">
+            <article class="moment">
+              <header class="moment-meta">
+                <span class="moment-author"><img src="assets/avatar.avif" alt="" width="26" height="26" loading="lazy">Alice</span>
+                <time datetime="2026-12-20">2026-12-20</time>
+              </header>
+              <h3>最近在听什么</h3>
+              <p class="moment-summary">通勤路上基本都在循环这几张。</p>
+              <div class="moment-body">
+                <p>早上出门一般听《回る空うさぎ》和《雨上がりの空》，戴着耳机，地铁里会安静很多。</p>
+                <p>晚上回家换 OST，CLANNAD 和 AIR 那几张听了很多年，前奏一响就能想起当时的画面。</p>
+                <p>歌单一直乱七八糟的，想到什么听什么。最近在听什么也可以发我。</p>
+              </div>
+            </article>
+            <article class="moment">
+              <header class="moment-meta">
+                <span class="moment-author"><img src="assets/avatar.avif" alt="" width="26" height="26" loading="lazy">Alice</span>
+                <time datetime="2026-12-18">2026-12-18</time>
+              </header>
+              <h3>重看《孤独摇滚！》</h3>
+              <p class="moment-summary">第一遍光顾着笑了，这次注意到很多安静的地方。</p>
+              <div class="moment-body">
+                <p>第一次看的时候只顾着看演出和吐槽，这次重看反而记住了波奇一个人在房间里练琴的镜头。</p>
+                <p>演出那几段还是很好看。她不太会说话，但抱起吉他的时候又特别认真，这点挺戳我的。</p>
+              </div>
+            </article>
+            <article class="moment">
+              <header class="moment-meta">
+                <span class="moment-author"><img src="assets/avatar.avif" alt="" width="26" height="26" loading="lazy">Alice</span>
+                <time datetime="2026-12-15">2026-12-15</time>
+              </header>
+              <h3>周末沿河走了一圈</h3>
+              <p class="moment-summary">没干什么特别的事，回来的时候心情好多了。</p>
+              <div class="moment-body">
+                <p>路过居民楼底下的一家咖啡店，进去点了杯热拿铁，靠窗坐着看完了一集动画。</p>
+                <p>沿着河走走停停，风有点冷，太阳落下去之前的水面很好看。</p>
+              </div>
+            </article>
+            <article class="moment">
+              <header class="moment-meta">
+                <span class="moment-author"><img src="assets/avatar.avif" alt="" width="26" height="26" loading="lazy">Alice</span>
+                <time datetime="2026-12-12">2026-12-12</time>
+              </header>
+              <h3>开始记流水账</h3>
+              <p class="moment-summary">每天写几行，比想象中容易坚持。</p>
+              <div class="moment-body">
+                <p>以前总觉得日记要有个正式的开头，其实完全不用。今天吃了什么、路上听到哪首歌、哪集动画看哭了，都能写。</p>
+                <p>用 Obsidian 记了一个月，翻回去看居然挺有意思，先继续写着。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="sheet" id="links">
+          <ul class="links">
+            <li><a class="link" href="https://saltedfishes.com" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/saltedfishes.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>SaltedFishes</strong><span>「Tragedy is coming ‘as I wish’......」</span></span>
+            </a></li>
+            <li><a class="link" href="https://blog.anil.lc" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/anillc.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>Anillc&#39;s Blog</strong><span>喜欢弹吉他和写代码</span></span>
+            </a></li>
+            <li><a class="link" href="https://sakura.moe" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/sakura.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>樱桃</strong><span>樱桃妹妹最可爱！</span></span>
+            </a></li>
+            <li><a class="link" href="https://williamwei.top" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/williamwei.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>William Wei&#39;s Blog</strong><span>Everything weill be well. Hopefully.</span></span>
+            </a></li>
+            <li><a class="link" href="https://blog.starryreverie.cc" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/starryreverie.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>Justin Chen&#39;s Blog</strong><span>A world where insightful idea sparks.</span></span>
+            </a></li>
+            <li><a class="link" href="https://blog.nekoid.cc" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/rikkaneko.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>rikkaneko&#39;s Blog</strong><span>I hope one day all mankind will stop fighting against each other, and start working together to explore the vast universe.</span></span>
+            </a></li>
+            <li><a class="link" href="https://blog.chenpan.me/" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/chenpan.avif" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>Chen Pan&#39;s Blog</strong><span>选择一个难到几乎无人看好的项目，带着那种「我偏要证明给他们看」的冲劲去完成。</span></span>
+            </a></li>
+            <li><a class="link" href="https://pluie.me" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/pluie.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>pluie</strong><span>普鲁伊</span></span>
+            </a></li>
+            <li><a class="link" href="https://kokosa.de" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/kokosa.avif" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>Kokosa</strong><span>乱七八糟的个人站</span></span>
+            </a></li>
+            <li><a class="link" href="https://shadowrz.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="link-avatar" src="assets/friends/shadowrz.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+              <span class="link-main"><strong>ShadowRZ&#39;s Bitfield</strong><span>The NOexistenceN of something?</span></span>
+            </a></li>
+          </ul>
+
+          <h3 class="site-share-title">我的站点信息</h3>
+
+          <div class="site-share">
+            <div class="site-share-head">
+              <img src="assets/avatar.avif" alt="" width="44" height="44" loading="lazy">
+              <div><strong>Alice 的次元洞</strong><span>记录动画、音乐和日常的小角落。</span></div>
+            </div>
+            <dl class="site-share-fields">
+              <div><dt>名称</dt><dd>Alice 的次元洞</dd></div>
+              <div><dt>链接</dt><dd><code>https://blog.ity.moe</code></dd></div>
+              <div><dt>头像</dt><dd><code>https://blog.ity.moe/assets/avatar.avif</code></dd></div>
+              <div><dt>简介</dt><dd>记录动画、音乐和日常的小角落。</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="sheet" id="anime">
+          <ul class="anime">
+            <li class="anime-card">
+              <img class="anime-cover" src="assets/anime/bocchi.avif" alt="" loading="lazy" aria-hidden="true">
+              <a class="anime-bili" href="https://www.bilibili.com/bangumi/play/ss43164" target="_blank" rel="noopener noreferrer" aria-label="在 B 站查看《孤独摇滚！》" title="在 B 站查看《孤独摇滚！》">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" fill-rule="evenodd" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><g><path d="M164.516 504.574c16.736-.741 32.287-1.778 47.69-2.074 66.797-1.185 132.409 6.814 194.762 31.998 30.51 12.296 59.984 26.517 86.495 46.516 21.772 16.444 26.512 36.887 16.588 67.108-6.22 18.665-18.661 32.739-34.36 45.034-37.028 28.888-75.832 54.96-120.412 69.626-31.251 10.37-63.687 18.222-96.27 23.259-42.803 6.666-86.2 9.629-129.447 13.628-8.886.89-17.92-.296-26.807-.296-4.591 0-5.776-2.37-5.924-6.37-1.185-19.703-2.074-39.553-3.851-59.256-2.222-25.48-4.74-50.96-7.702-76.292-3.999-35.406-8.442-70.663-12.885-105.92-4.592-37.184-9.331-74.22-13.774-111.403-4.443-36.294-8.442-72.736-13.182-109.03-5.332-41.48-11.256-82.96-16.884-124.439C21.888 157.63 12.705 109.04.116 61.19c-.592-2.074 1.185-6.666 2.962-7.259C44.993 37.042 87.056 20.6 128.97 3.86c13.922-5.63 15.107-7.26 15.255 10.37.148 75.107.444 150.214 1.63 225.321.592 39.11 2.073 78.218 4.739 117.18 3.258 47.552 8.294 95.106 12.589 142.659 0 2.074.889 4 1.333 5.185m83.68 218.062a74372.3 74372.3 0 0 0 114.784-86.958c-4.74-6.815-109.303-47.85-133.89-53.33 6.221 46.367 12.59 92.587 19.107 140.288M682.317 708.25C662.38 506.113 645.544 301.756 607 98.584c12.553-1.481 25.106-3.258 37.806-4.295 14.62-1.332 29.388-1.925 44.009-3.11 12.257-1.036 16.835 2.222 17.574 14.217 2.215 32.134 4.135 64.268 6.35 96.403 2.953 43.388 6.055 86.925 9.156 130.314 2.215 31.246 4.135 62.64 6.646 93.886 2.805 34.207 5.907 68.267 9.008 102.474 2.215 25.175 4.283 50.497 6.793 75.672 2.658 27.247 5.612 54.495 8.418 81.742.738 7.849 1.624 15.697 2.215 23.546.296 4.294-2.067 4.887-6.055 4.442-21.709-2.221-43.418-3.85-66.603-5.627M501 415.155c17.616-2.517 34.639-5.33 51.662-7.254 12.287-1.48 24.721-1.629 37.008-2.813 6.661-.593 10.954 1.776 11.99 8.29 2.813 17.322 5.773 34.79 7.846 52.26 3.405 29.017 6.07 58.182 9.178 87.199 2.664 25.464 5.329 50.78 8.29 76.243 3.256 27.24 6.809 54.333 10.213 81.425 1.037 7.995 1.777 16.137 2.813 24.872A9507.093 9507.093 0 0 0 565.245 745C543.929 635.15 522.612 526.189 501 415.155M883 753.976c-24.084 0-47.276.148-70.468-.296-1.933 0-5.352-3.409-5.501-5.484-3.568-37.05-6.69-73.953-9.96-111.004l-9.367-103.149c-3.27-35.42-6.393-70.841-9.663-106.262-.149-2.074-.595-4.001-1.041-7.113 8.623-1.038 16.8-2.668 25.125-2.668 22.449 0 44.897.593 67.495 1.186 5.798.148 8.325 4.001 8.623 9.336.743 11.116 1.784 22.083 1.784 33.198.148 52.167-.149 104.483.297 156.65.446 41.646 1.784 83.439 2.676 125.084zM551.069 368c-5.307-42.568-10.614-84.102-16.069-127.409 13.857-.148 27.715-.591 41.425-.591 4.57 0 6.634 2.513 7.076 7.538 3.686 38.725 7.519 77.45 11.499 117.654-14.3.739-29.042 1.773-43.931 2.808M830 252.066c11.937 0 24.619-.148 37.45 0 6.417.148 9.55 2.672 9.55 10.244-.448 36.224-.15 72.449-.15 108.525V379c-15.367-.742-30.139-1.485-46.7-2.227-.15-41.124-.15-82.396-.15-124.707M497.569 377c-7.424-41.193-14.996-82.091-22.569-124.023 13.512-2.067 27.023-4.282 40.387-5.906 5.939-.738 4.9 4.43 5.197 7.678 1.633 13.879 2.82 27.61 4.305 41.488 2.376 21.704 4.752 43.408 6.979 64.965.297 2.805 0 5.758 0 8.859-11.284 2.362-22.569 4.577-34.299 6.939M768 253.16c12.718 0 25.435.148 38.004-.148 5.685-.149 7.78 1.038 7.63 7.563-.449 17.352.15 34.704.3 52.204.15 21.505 0 43.157 0 64.513-12.868 1.335-24.09 2.373-36.209 3.708-3.142-41.97-6.433-83.793-9.725-127.84" transform="translate(71 112)"></path></g></svg>
+              </a>
+              <div class="anime-body">
+                <div class="anime-head">
+                  <div>
+                    <h3>孤独摇滚！</h3>
+                    <p class="anime-meta">2022 · 音乐 / 日常 · 9.9 分</p>
+                  </div>
+                  <span class="pill">看过</span>
+                </div>
+                <p class="anime-note">社恐吉他手重新组乐队的故事，演出那几段反复看了好几遍。</p>
+              </div>
+            </li>
+            <li class="anime-card">
+              <img class="anime-cover" src="assets/anime/k-on.avif" alt="" loading="lazy" aria-hidden="true">
+              <a class="anime-bili" href="https://www.bilibili.com/bangumi/play/ss1172" target="_blank" rel="noopener noreferrer" aria-label="在 B 站查看《轻音少女》" title="在 B 站查看《轻音少女》">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" fill-rule="evenodd" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><g><path d="M164.516 504.574c16.736-.741 32.287-1.778 47.69-2.074 66.797-1.185 132.409 6.814 194.762 31.998 30.51 12.296 59.984 26.517 86.495 46.516 21.772 16.444 26.512 36.887 16.588 67.108-6.22 18.665-18.661 32.739-34.36 45.034-37.028 28.888-75.832 54.96-120.412 69.626-31.251 10.37-63.687 18.222-96.27 23.259-42.803 6.666-86.2 9.629-129.447 13.628-8.886.89-17.92-.296-26.807-.296-4.591 0-5.776-2.37-5.924-6.37-1.185-19.703-2.074-39.553-3.851-59.256-2.222-25.48-4.74-50.96-7.702-76.292-3.999-35.406-8.442-70.663-12.885-105.92-4.592-37.184-9.331-74.22-13.774-111.403-4.443-36.294-8.442-72.736-13.182-109.03-5.332-41.48-11.256-82.96-16.884-124.439C21.888 157.63 12.705 109.04.116 61.19c-.592-2.074 1.185-6.666 2.962-7.259C44.993 37.042 87.056 20.6 128.97 3.86c13.922-5.63 15.107-7.26 15.255 10.37.148 75.107.444 150.214 1.63 225.321.592 39.11 2.073 78.218 4.739 117.18 3.258 47.552 8.294 95.106 12.589 142.659 0 2.074.889 4 1.333 5.185m83.68 218.062a74372.3 74372.3 0 0 0 114.784-86.958c-4.74-6.815-109.303-47.85-133.89-53.33 6.221 46.367 12.59 92.587 19.107 140.288M682.317 708.25C662.38 506.113 645.544 301.756 607 98.584c12.553-1.481 25.106-3.258 37.806-4.295 14.62-1.332 29.388-1.925 44.009-3.11 12.257-1.036 16.835 2.222 17.574 14.217 2.215 32.134 4.135 64.268 6.35 96.403 2.953 43.388 6.055 86.925 9.156 130.314 2.215 31.246 4.135 62.64 6.646 93.886 2.805 34.207 5.907 68.267 9.008 102.474 2.215 25.175 4.283 50.497 6.793 75.672 2.658 27.247 5.612 54.495 8.418 81.742.738 7.849 1.624 15.697 2.215 23.546.296 4.294-2.067 4.887-6.055 4.442-21.709-2.221-43.418-3.85-66.603-5.627M501 415.155c17.616-2.517 34.639-5.33 51.662-7.254 12.287-1.48 24.721-1.629 37.008-2.813 6.661-.593 10.954 1.776 11.99 8.29 2.813 17.322 5.773 34.79 7.846 52.26 3.405 29.017 6.07 58.182 9.178 87.199 2.664 25.464 5.329 50.78 8.29 76.243 3.256 27.24 6.809 54.333 10.213 81.425 1.037 7.995 1.777 16.137 2.813 24.872A9507.093 9507.093 0 0 0 565.245 745C543.929 635.15 522.612 526.189 501 415.155M883 753.976c-24.084 0-47.276.148-70.468-.296-1.933 0-5.352-3.409-5.501-5.484-3.568-37.05-6.69-73.953-9.96-111.004l-9.367-103.149c-3.27-35.42-6.393-70.841-9.663-106.262-.149-2.074-.595-4.001-1.041-7.113 8.623-1.038 16.8-2.668 25.125-2.668 22.449 0 44.897.593 67.495 1.186 5.798.148 8.325 4.001 8.623 9.336.743 11.116 1.784 22.083 1.784 33.198.148 52.167-.149 104.483.297 156.65.446 41.646 1.784 83.439 2.676 125.084zM551.069 368c-5.307-42.568-10.614-84.102-16.069-127.409 13.857-.148 27.715-.591 41.425-.591 4.57 0 6.634 2.513 7.076 7.538 3.686 38.725 7.519 77.45 11.499 117.654-14.3.739-29.042 1.773-43.931 2.808M830 252.066c11.937 0 24.619-.148 37.45 0 6.417.148 9.55 2.672 9.55 10.244-.448 36.224-.15 72.449-.15 108.525V379c-15.367-.742-30.139-1.485-46.7-2.227-.15-41.124-.15-82.396-.15-124.707M497.569 377c-7.424-41.193-14.996-82.091-22.569-124.023 13.512-2.067 27.023-4.282 40.387-5.906 5.939-.738 4.9 4.43 5.197 7.678 1.633 13.879 2.82 27.61 4.305 41.488 2.376 21.704 4.752 43.408 6.979 64.965.297 2.805 0 5.758 0 8.859-11.284 2.362-22.569 4.577-34.299 6.939M768 253.16c12.718 0 25.435.148 38.004-.148 5.685-.149 7.78 1.038 7.63 7.563-.449 17.352.15 34.704.3 52.204.15 21.505 0 43.157 0 64.513-12.868 1.335-24.09 2.373-36.209 3.708-3.142-41.97-6.433-83.793-9.725-127.84" transform="translate(71 112)"></path></g></svg>
+              </a>
+              <div class="anime-body">
+                <div class="anime-head">
+                  <div>
+                    <h3>轻音少女</h3>
+                    <p class="anime-meta">2009 · 音乐 / 校园 · 9.9 分</p>
+                  </div>
+                  <span class="pill pill-rewatch">重温</span>
+                </div>
+                <p class="anime-note">放学后的轻音部，喝茶吃点心的时间比练习还长。</p>
+              </div>
+            </li>
+            <li class="anime-card">
+              <img class="anime-cover" src="assets/anime/violet.avif" alt="" loading="lazy" aria-hidden="true">
+              <a class="anime-bili" href="https://www.bilibili.com/bangumi/play/ss21542" target="_blank" rel="noopener noreferrer" aria-label="在 B 站查看《紫罗兰永恒花园》" title="在 B 站查看《紫罗兰永恒花园》">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" fill-rule="evenodd" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><g><path d="M164.516 504.574c16.736-.741 32.287-1.778 47.69-2.074 66.797-1.185 132.409 6.814 194.762 31.998 30.51 12.296 59.984 26.517 86.495 46.516 21.772 16.444 26.512 36.887 16.588 67.108-6.22 18.665-18.661 32.739-34.36 45.034-37.028 28.888-75.832 54.96-120.412 69.626-31.251 10.37-63.687 18.222-96.27 23.259-42.803 6.666-86.2 9.629-129.447 13.628-8.886.89-17.92-.296-26.807-.296-4.591 0-5.776-2.37-5.924-6.37-1.185-19.703-2.074-39.553-3.851-59.256-2.222-25.48-4.74-50.96-7.702-76.292-3.999-35.406-8.442-70.663-12.885-105.92-4.592-37.184-9.331-74.22-13.774-111.403-4.443-36.294-8.442-72.736-13.182-109.03-5.332-41.48-11.256-82.96-16.884-124.439C21.888 157.63 12.705 109.04.116 61.19c-.592-2.074 1.185-6.666 2.962-7.259C44.993 37.042 87.056 20.6 128.97 3.86c13.922-5.63 15.107-7.26 15.255 10.37.148 75.107.444 150.214 1.63 225.321.592 39.11 2.073 78.218 4.739 117.18 3.258 47.552 8.294 95.106 12.589 142.659 0 2.074.889 4 1.333 5.185m83.68 218.062a74372.3 74372.3 0 0 0 114.784-86.958c-4.74-6.815-109.303-47.85-133.89-53.33 6.221 46.367 12.59 92.587 19.107 140.288M682.317 708.25C662.38 506.113 645.544 301.756 607 98.584c12.553-1.481 25.106-3.258 37.806-4.295 14.62-1.332 29.388-1.925 44.009-3.11 12.257-1.036 16.835 2.222 17.574 14.217 2.215 32.134 4.135 64.268 6.35 96.403 2.953 43.388 6.055 86.925 9.156 130.314 2.215 31.246 4.135 62.64 6.646 93.886 2.805 34.207 5.907 68.267 9.008 102.474 2.215 25.175 4.283 50.497 6.793 75.672 2.658 27.247 5.612 54.495 8.418 81.742.738 7.849 1.624 15.697 2.215 23.546.296 4.294-2.067 4.887-6.055 4.442-21.709-2.221-43.418-3.85-66.603-5.627M501 415.155c17.616-2.517 34.639-5.33 51.662-7.254 12.287-1.48 24.721-1.629 37.008-2.813 6.661-.593 10.954 1.776 11.99 8.29 2.813 17.322 5.773 34.79 7.846 52.26 3.405 29.017 6.07 58.182 9.178 87.199 2.664 25.464 5.329 50.78 8.29 76.243 3.256 27.24 6.809 54.333 10.213 81.425 1.037 7.995 1.777 16.137 2.813 24.872A9507.093 9507.093 0 0 0 565.245 745C543.929 635.15 522.612 526.189 501 415.155M883 753.976c-24.084 0-47.276.148-70.468-.296-1.933 0-5.352-3.409-5.501-5.484-3.568-37.05-6.69-73.953-9.96-111.004l-9.367-103.149c-3.27-35.42-6.393-70.841-9.663-106.262-.149-2.074-.595-4.001-1.041-7.113 8.623-1.038 16.8-2.668 25.125-2.668 22.449 0 44.897.593 67.495 1.186 5.798.148 8.325 4.001 8.623 9.336.743 11.116 1.784 22.083 1.784 33.198.148 52.167-.149 104.483.297 156.65.446 41.646 1.784 83.439 2.676 125.084zM551.069 368c-5.307-42.568-10.614-84.102-16.069-127.409 13.857-.148 27.715-.591 41.425-.591 4.57 0 6.634 2.513 7.076 7.538 3.686 38.725 7.519 77.45 11.499 117.654-14.3.739-29.042 1.773-43.931 2.808M830 252.066c11.937 0 24.619-.148 37.45 0 6.417.148 9.55 2.672 9.55 10.244-.448 36.224-.15 72.449-.15 108.525V379c-15.367-.742-30.139-1.485-46.7-2.227-.15-41.124-.15-82.396-.15-124.707M497.569 377c-7.424-41.193-14.996-82.091-22.569-124.023 13.512-2.067 27.023-4.282 40.387-5.906 5.939-.738 4.9 4.43 5.197 7.678 1.633 13.879 2.82 27.61 4.305 41.488 2.376 21.704 4.752 43.408 6.979 64.965.297 2.805 0 5.758 0 8.859-11.284 2.362-22.569 4.577-34.299 6.939M768 253.16c12.718 0 25.435.148 38.004-.148 5.685-.149 7.78 1.038 7.63 7.563-.449 17.352.15 34.704.3 52.204.15 21.505 0 43.157 0 64.513-12.868 1.335-24.09 2.373-36.209 3.708-3.142-41.97-6.433-83.793-9.725-127.84" transform="translate(71 112)"></path></g></svg>
+              </a>
+              <div class="anime-body">
+                <div class="anime-head">
+                  <div>
+                    <h3>紫罗兰永恒花园</h3>
+                    <p class="anime-meta">2018 · 剧情 / 奇幻 · 9.8 分</p>
+                  </div>
+                  <span class="pill">看过</span>
+                </div>
+                <p class="anime-note">每集都在帮别人送信，也在慢慢弄懂自己。</p>
+              </div>
+            </li>
+            <li class="anime-card">
+              <img class="anime-cover" src="assets/anime/dungeon-meshi.avif" alt="" loading="lazy" aria-hidden="true">
+              <a class="anime-bili" href="https://www.bilibili.com/bangumi/play/ss47083" target="_blank" rel="noopener noreferrer" aria-label="在 B 站查看《迷宫饭》" title="在 B 站查看《迷宫饭》">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" fill-rule="evenodd" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><g><path d="M164.516 504.574c16.736-.741 32.287-1.778 47.69-2.074 66.797-1.185 132.409 6.814 194.762 31.998 30.51 12.296 59.984 26.517 86.495 46.516 21.772 16.444 26.512 36.887 16.588 67.108-6.22 18.665-18.661 32.739-34.36 45.034-37.028 28.888-75.832 54.96-120.412 69.626-31.251 10.37-63.687 18.222-96.27 23.259-42.803 6.666-86.2 9.629-129.447 13.628-8.886.89-17.92-.296-26.807-.296-4.591 0-5.776-2.37-5.924-6.37-1.185-19.703-2.074-39.553-3.851-59.256-2.222-25.48-4.74-50.96-7.702-76.292-3.999-35.406-8.442-70.663-12.885-105.92-4.592-37.184-9.331-74.22-13.774-111.403-4.443-36.294-8.442-72.736-13.182-109.03-5.332-41.48-11.256-82.96-16.884-124.439C21.888 157.63 12.705 109.04.116 61.19c-.592-2.074 1.185-6.666 2.962-7.259C44.993 37.042 87.056 20.6 128.97 3.86c13.922-5.63 15.107-7.26 15.255 10.37.148 75.107.444 150.214 1.63 225.321.592 39.11 2.073 78.218 4.739 117.18 3.258 47.552 8.294 95.106 12.589 142.659 0 2.074.889 4 1.333 5.185m83.68 218.062a74372.3 74372.3 0 0 0 114.784-86.958c-4.74-6.815-109.303-47.85-133.89-53.33 6.221 46.367 12.59 92.587 19.107 140.288M682.317 708.25C662.38 506.113 645.544 301.756 607 98.584c12.553-1.481 25.106-3.258 37.806-4.295 14.62-1.332 29.388-1.925 44.009-3.11 12.257-1.036 16.835 2.222 17.574 14.217 2.215 32.134 4.135 64.268 6.35 96.403 2.953 43.388 6.055 86.925 9.156 130.314 2.215 31.246 4.135 62.64 6.646 93.886 2.805 34.207 5.907 68.267 9.008 102.474 2.215 25.175 4.283 50.497 6.793 75.672 2.658 27.247 5.612 54.495 8.418 81.742.738 7.849 1.624 15.697 2.215 23.546.296 4.294-2.067 4.887-6.055 4.442-21.709-2.221-43.418-3.85-66.603-5.627M501 415.155c17.616-2.517 34.639-5.33 51.662-7.254 12.287-1.48 24.721-1.629 37.008-2.813 6.661-.593 10.954 1.776 11.99 8.29 2.813 17.322 5.773 34.79 7.846 52.26 3.405 29.017 6.07 58.182 9.178 87.199 2.664 25.464 5.329 50.78 8.29 76.243 3.256 27.24 6.809 54.333 10.213 81.425 1.037 7.995 1.777 16.137 2.813 24.872A9507.093 9507.093 0 0 0 565.245 745C543.929 635.15 522.612 526.189 501 415.155M883 753.976c-24.084 0-47.276.148-70.468-.296-1.933 0-5.352-3.409-5.501-5.484-3.568-37.05-6.69-73.953-9.96-111.004l-9.367-103.149c-3.27-35.42-6.393-70.841-9.663-106.262-.149-2.074-.595-4.001-1.041-7.113 8.623-1.038 16.8-2.668 25.125-2.668 22.449 0 44.897.593 67.495 1.186 5.798.148 8.325 4.001 8.623 9.336.743 11.116 1.784 22.083 1.784 33.198.148 52.167-.149 104.483.297 156.65.446 41.646 1.784 83.439 2.676 125.084zM551.069 368c-5.307-42.568-10.614-84.102-16.069-127.409 13.857-.148 27.715-.591 41.425-.591 4.57 0 6.634 2.513 7.076 7.538 3.686 38.725 7.519 77.45 11.499 117.654-14.3.739-29.042 1.773-43.931 2.808M830 252.066c11.937 0 24.619-.148 37.45 0 6.417.148 9.55 2.672 9.55 10.244-.448 36.224-.15 72.449-.15 108.525V379c-15.367-.742-30.139-1.485-46.7-2.227-.15-41.124-.15-82.396-.15-124.707M497.569 377c-7.424-41.193-14.996-82.091-22.569-124.023 13.512-2.067 27.023-4.282 40.387-5.906 5.939-.738 4.9 4.43 5.197 7.678 1.633 13.879 2.82 27.61 4.305 41.488 2.376 21.704 4.752 43.408 6.979 64.965.297 2.805 0 5.758 0 8.859-11.284 2.362-22.569 4.577-34.299 6.939M768 253.16c12.718 0 25.435.148 38.004-.148 5.685-.149 7.78 1.038 7.63 7.563-.449 17.352.15 34.704.3 52.204.15 21.505 0 43.157 0 64.513-12.868 1.335-24.09 2.373-36.209 3.708-3.142-41.97-6.433-83.793-9.725-127.84" transform="translate(71 112)"></path></g></svg>
+              </a>
+              <div class="anime-body">
+                <div class="anime-head">
+                  <div>
+                    <h3>迷宫饭</h3>
+                    <p class="anime-meta">2024 · 奇幻 / 冒险 · 9.8 分</p>
+                  </div>
+                  <span class="pill pill-watching">在看</span>
+                </div>
+                <p class="anime-note">一边打怪一边认真做饭，看饿了。</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sheet" id="music">
+          <div class="music-app" data-music-app>
+            <div class="music-now">
+              <div class="music-cover-wrap">
+                <img class="music-cover" data-music-cover src="" alt="" width="96" height="96" hidden>
+              </div>
+              <div class="music-now-body">
+                <p class="music-state" role="status" data-music-status>还没开始播放</p>
+                <h3 class="music-now-title" data-music-title>从列表里挑一首</h3>
+                <p class="music-now-artist" data-music-artist>网易云音乐</p>
+                <div class="music-seek-row">
+                  <span class="music-time" data-music-current>0:00</span>
+                  <input class="music-seek" type="range" data-music-seek min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+                  <span class="music-time" data-music-duration>0:00</span>
+                </div>
+                <div class="music-controls">
+                  <button class="music-btn" type="button" data-music-prev aria-label="上一首">
+                    <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M220-280v-400q0-17 11.5-28.5T260-720q17 0 28.5 11.5T300-680v400q0 17-11.5 28.5T260-240q-17 0-28.5-11.5T220-280Zm458-1L430-447q-9-6-13.5-14.5T412-480q0-10 4.5-18.5T430-513l248-166q5-4 11-5t11-1q16 0 28 11t12 29v330q0 18-12 29t-28 11q-5 0-11-1t-11-5Zm-18-199Zm0 90v-180l-136 90 136 90Z"></path></svg>
+                  </button>
+                  <button class="music-btn music-play" type="button" data-music-play aria-label="播放">
+                    <svg class="music-icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Zm80-207Zm0 134 210-134-210-134v268Z"></path></svg>
+                    <svg class="music-icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M600-200q-33 0-56.5-23.5T520-280v-400q0-33 23.5-56.5T600-760h80q33 0 56.5 23.5T760-680v400q0 33-23.5 56.5T680-200h-80Zm-320 0q-33 0-56.5-23.5T200-280v-400q0-33 23.5-56.5T280-760h80q33 0 56.5 23.5T440-680v400q0 33-23.5 56.5T360-200h-80Zm320-80h80v-400h-80v400Zm-320 0h80v-400h-80v400Zm0-400v400-400Zm320 0v400-400Z"></path></svg>
+                  </button>
+                  <button class="music-btn" type="button" data-music-next aria-label="下一首">
+                    <svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M660-280v-400q0-17 11.5-28.5T700-720q17 0 28.5 11.5T740-680v400q0 17-11.5 28.5T700-240q-17 0-28.5-11.5T660-280Zm-440-35v-330q0-18 12-29t28-11q5 0 11 1t11 5l248 166q9 6 13.5 14.5T548-480q0 10-4.5 18.5T530-447L282-281q-5 4-11 5t-11 1q-16 0-28-11t-12-29Zm80-165Zm0 90 136-90-136-90v180Z"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <ol class="music-list">
+            
+            <li>
+              <button class="music-item" type="button" data-music-id="458231455" data-music-title="回る空うさぎ" data-music-artist="Orangestar / 初音ミク" data-music-cover="https://p2.music.126.net/WT3eISFoAum31NVAIKgKWg==/109951165868174091.jpg" data-music-duration="173960">
+                <span class="music-item-index" aria-hidden="true">01</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/WT3eISFoAum31NVAIKgKWg==/109951165868174091.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>回る空うさぎ</strong><span>Orangestar / 初音ミク</span></span>
+                <span class="music-item-time">2:54</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="35504049" data-music-title="雨上がりの空" data-music-artist="glassmoon" data-music-cover="https://p1.music.126.net/q7QS8KUB6610oC8sfwPsSA==/3365605093866346.jpg" data-music-duration="178755">
+                <span class="music-item-index" aria-hidden="true">02</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/q7QS8KUB6610oC8sfwPsSA==/3365605093866346.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>雨上がりの空</strong><span>glassmoon</span></span>
+                <span class="music-item-time">2:59</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="529619033" data-music-title="散花" data-music-artist="水月陵" data-music-cover="https://p1.music.126.net/mWAkBu7cUJPTABzKWVDeZQ==/109951163104792599.jpg" data-music-duration="216146">
+                <span class="music-item-index" aria-hidden="true">03</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/mWAkBu7cUJPTABzKWVDeZQ==/109951163104792599.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>散花</strong><span>水月陵</span></span>
+                <span class="music-item-time">3:36</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="33367345" data-music-title="夜明けと蛍" data-music-artist="n-buna / 初音ミク" data-music-cover="https://p1.music.126.net/HmBB9fECQ8DCCnrxYzYwWA==/109951172804116153.jpg" data-music-duration="308973">
+                <span class="music-item-index" aria-hidden="true">04</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/HmBB9fECQ8DCCnrxYzYwWA==/109951172804116153.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>夜明けと蛍</strong><span>n-buna / 初音ミク</span></span>
+                <span class="music-item-time">5:09</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="31830625" data-music-title="雨き声残響" data-music-artist="Orangestar / IA" data-music-cover="https://p2.music.126.net/FGYCo9ZtZd-vcOBZXeu-Cg==/109951165868160762.jpg" data-music-duration="171413">
+                <span class="music-item-index" aria-hidden="true">05</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/FGYCo9ZtZd-vcOBZXeu-Cg==/109951165868160762.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>雨き声残響</strong><span>Orangestar / IA</span></span>
+                <span class="music-item-time">2:51</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="553732611" data-music-title="Canon in D" data-music-artist="Johann Pachelbel / Dominik Hauser" data-music-cover="https://p1.music.126.net/GTsbDdoTSVQvzYTb8D3OhQ==/109951163252669532.jpg" data-music-duration="279431">
+                <span class="music-item-index" aria-hidden="true">06</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/GTsbDdoTSVQvzYTb8D3OhQ==/109951163252669532.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Canon in D</strong><span>Johann Pachelbel / Dominik Hauser</span></span>
+                <span class="music-item-time">4:39</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="406737209" data-music-title="故乡" data-music-artist="许巍" data-music-cover="https://p1.music.126.net/kMUuepD-QavjTyilszsugg==/109951169774842650.jpg" data-music-duration="315560">
+                <span class="music-item-index" aria-hidden="true">07</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/kMUuepD-QavjTyilszsugg==/109951169774842650.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>故乡</strong><span>许巍</span></span>
+                <span class="music-item-time">5:16</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2025068890" data-music-title="Duvet" data-music-artist="Bôa" data-music-cover="https://p1.music.126.net/U2yOmD0b2obHE0FBpBWEbQ==/109951168400421481.jpg" data-music-duration="203600">
+                <span class="music-item-index" aria-hidden="true">08</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/U2yOmD0b2obHE0FBpBWEbQ==/109951168400421481.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Duvet</strong><span>Bôa</span></span>
+                <span class="music-item-time">3:24</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="1306923998" data-music-title="我用什么把你留住" data-music-artist="福禄寿FloruitShow" data-music-cover="https://p1.music.126.net/RMYmJlVF2Fuvg2hmJNlmHA==/109951167343222893.jpg" data-music-duration="329500">
+                <span class="music-item-index" aria-hidden="true">09</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/RMYmJlVF2Fuvg2hmJNlmHA==/109951167343222893.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>我用什么把你留住</strong><span>福禄寿FloruitShow</span></span>
+                <span class="music-item-time">5:30</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="415793340" data-music-title="Faster Than Light" data-music-artist="Andreas Waldetoft / Mia Stegmar" data-music-cover="https://p1.music.126.net/Gxv6d9W4Yd9q9WNHPpi8rw==/1379887104073348.jpg" data-music-duration="400313">
+                <span class="music-item-index" aria-hidden="true">10</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/Gxv6d9W4Yd9q9WNHPpi8rw==/1379887104073348.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Faster Than Light</strong><span>Andreas Waldetoft / Mia Stegmar</span></span>
+                <span class="music-item-time">6:40</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2071452224" data-music-title="Take Me Hand" data-music-artist="DAISHI DANCE / Cécile Corbel" data-music-cover="https://p2.music.126.net/q_ZSJmVQ_NlLXq7UNAYK3g==/109951168826077552.jpg" data-music-duration="259480">
+                <span class="music-item-index" aria-hidden="true">11</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/q_ZSJmVQ_NlLXq7UNAYK3g==/109951168826077552.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Take Me Hand</strong><span>DAISHI DANCE / Cécile Corbel</span></span>
+                <span class="music-item-time">4:19</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="501468000" data-music-title="Sacred Play Secret Place" data-music-artist="Matryoshka" data-music-cover="https://p1.music.126.net/NcB0KW6bKs83cmO-OTT1fw==/109951163013755204.jpg" data-music-duration="317547">
+                <span class="music-item-index" aria-hidden="true">12</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/NcB0KW6bKs83cmO-OTT1fw==/109951163013755204.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Sacred Play Secret Place</strong><span>Matryoshka</span></span>
+                <span class="music-item-time">5:18</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2718147115" data-music-title="汐" data-music-artist="戸越まごめ" data-music-cover="https://p1.music.126.net/kkkPkRGflxLurhhKBbCmPg==/109951171268737495.jpg" data-music-duration="68000">
+                <span class="music-item-index" aria-hidden="true">13</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/kkkPkRGflxLurhhKBbCmPg==/109951171268737495.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>汐</strong><span>戸越まごめ</span></span>
+                <span class="music-item-time">1:08</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="492999917" data-music-title="Merry Christmas Mr. Lawrence" data-music-artist="坂本龍一" data-music-cover="https://p1.music.126.net/Jgil1KYoQG7FLZ6V8DtXcQ==/109951172071362685.jpg" data-music-duration="288655">
+                <span class="music-item-index" aria-hidden="true">14</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/Jgil1KYoQG7FLZ6V8DtXcQ==/109951172071362685.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Merry Christmas Mr. Lawrence</strong><span>坂本龍一</span></span>
+                <span class="music-item-time">4:49</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2038191895" data-music-title="诀别书" data-music-artist="邓垚" data-music-cover="https://p1.music.126.net/wztA5smxFjIfv98u7-IrQQ==/109951168933355255.jpg" data-music-duration="246971">
+                <span class="music-item-index" aria-hidden="true">15</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/wztA5smxFjIfv98u7-IrQQ==/109951168933355255.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>诀别书</strong><span>邓垚</span></span>
+                <span class="music-item-time">4:07</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="422429425" data-music-title="青石巷" data-music-artist="魏琮霏" data-music-cover="https://p1.music.126.net/uNpSTrse-CivyZ2NUyhJUQ==/17892352718986703.jpg" data-music-duration="227509">
+                <span class="music-item-index" aria-hidden="true">16</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/uNpSTrse-CivyZ2NUyhJUQ==/17892352718986703.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>青石巷</strong><span>魏琮霏</span></span>
+                <span class="music-item-time">3:48</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="761594" data-music-title="鳥の詩" data-music-artist="Lia" data-music-cover="https://p1.music.126.net/i8-9v07uFN-TxUMtwpUQ2w==/109951170456491274.jpg" data-music-duration="367040">
+                <span class="music-item-index" aria-hidden="true">17</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/i8-9v07uFN-TxUMtwpUQ2w==/109951170456491274.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>鳥の詩</strong><span>Lia</span></span>
+                <span class="music-item-time">6:07</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2134872913" data-music-title="死別" data-music-artist="シャノン / GUMI" data-music-cover="https://p1.music.126.net/rwqb-HtzbddraMTir7_tXw==/109951169405827084.jpg" data-music-duration="214440">
+                <span class="music-item-index" aria-hidden="true">18</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/rwqb-HtzbddraMTir7_tXw==/109951169405827084.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>死別</strong><span>シャノン / GUMI</span></span>
+                <span class="music-item-time">3:34</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="402073046" data-music-title="Last Reunion" data-music-artist="Peter Roe" data-music-cover="https://p2.music.126.net/UxiAw_eokFVhLiFScIuxGQ==/109951173016246791.jpg" data-music-duration="273409">
+                <span class="music-item-index" aria-hidden="true">19</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/UxiAw_eokFVhLiFScIuxGQ==/109951173016246791.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Last Reunion</strong><span>Peter Roe</span></span>
+                <span class="music-item-time">4:33</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2004603356" data-music-title="The Dawn" data-music-artist="Dreamtale" data-music-cover="https://p2.music.126.net/UNB0NpVRt5rrm2Mf4YRJFw==/109951168122201775.jpg" data-music-duration="246000">
+                <span class="music-item-index" aria-hidden="true">20</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/UNB0NpVRt5rrm2Mf4YRJFw==/109951168122201775.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>The Dawn</strong><span>Dreamtale</span></span>
+                <span class="music-item-time">4:06</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="1343261569" data-music-title="Rainy Heart" data-music-artist="阿卡姆巫师" data-music-cover="https://p1.music.126.net/6mPYqhp8Gk-EP_DvtOvqZg==/109951163830414347.jpg" data-music-duration="304401">
+                <span class="music-item-index" aria-hidden="true">21</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/6mPYqhp8Gk-EP_DvtOvqZg==/109951163830414347.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Rainy Heart</strong><span>阿卡姆巫师</span></span>
+                <span class="music-item-time">5:04</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="1907125216" data-music-title="PRAGMATISM -RESURRECTION-" data-music-artist="Laur" data-music-cover="https://p1.music.126.net/TyhOfIS34c1YLrTshe1YWg==/109951166856274537.jpg" data-music-duration="158965">
+                <span class="music-item-index" aria-hidden="true">22</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/TyhOfIS34c1YLrTshe1YWg==/109951166856274537.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>PRAGMATISM -RESURRECTION-</strong><span>Laur</span></span>
+                <span class="music-item-time">2:39</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="38019092" data-music-title="Lifeline" data-music-artist="Zeraphym 六翼使徒" data-music-cover="https://p1.music.126.net/rukrV8tgLCltzzT7ZJJ6Yw==/109951163861234431.jpg" data-music-duration="313283">
+                <span class="music-item-index" aria-hidden="true">23</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/rukrV8tgLCltzzT7ZJJ6Yw==/109951163861234431.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Lifeline</strong><span>Zeraphym 六翼使徒</span></span>
+                <span class="music-item-time">5:13</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="2613043729" data-music-title="The Right Path" data-music-artist="Thomas Greenberg" data-music-cover="https://p2.music.126.net/Cld4iVegbL1-ZrZScdVkyQ==/109951169832629780.jpg" data-music-duration="148352">
+                <span class="music-item-index" aria-hidden="true">24</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/Cld4iVegbL1-ZrZScdVkyQ==/109951169832629780.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>The Right Path</strong><span>Thomas Greenberg</span></span>
+                <span class="music-item-time">2:28</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="1372188635" data-music-title="Daylight" data-music-artist="Seredris" data-music-cover="https://p1.music.126.net/OjiWGpbpC80EbQgkxEayiA==/109951164152228527.jpg" data-music-duration="162749">
+                <span class="music-item-index" aria-hidden="true">25</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/OjiWGpbpC80EbQgkxEayiA==/109951164152228527.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Daylight</strong><span>Seredris</span></span>
+                <span class="music-item-time">2:43</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="18861490" data-music-title="Promise" data-music-artist="山岡晃" data-music-cover="https://p2.music.126.net/QbadLxlMMmb4iStV4JnKLA==/6664139976590904.jpg" data-music-duration="279973">
+                <span class="music-item-index" aria-hidden="true">26</span>
+                <img class="music-item-cover" src="https://p2.music.126.net/QbadLxlMMmb4iStV4JnKLA==/6664139976590904.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>Promise</strong><span>山岡晃</span></span>
+                <span class="music-item-time">4:40</span>
+              </button>
+            </li>
+            <li>
+              <button class="music-item" type="button" data-music-id="32223951" data-music-title="The Sound of Silence" data-music-artist="Simon &amp; Garfunkel" data-music-cover="https://p1.music.126.net/kWtPD_mhnxRar7LpdhqGBg==/7871403744232391.jpg" data-music-duration="183000">
+                <span class="music-item-index" aria-hidden="true">27</span>
+                <img class="music-item-cover" src="https://p1.music.126.net/kWtPD_mhnxRar7LpdhqGBg==/7871403744232391.jpg?param=96y96" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <span class="music-item-info"><strong>The Sound of Silence</strong><span>Simon &amp; Garfunkel</span></span>
+                <span class="music-item-time">3:03</span>
+              </button>
+            </li>
+            </ol>
+          </div>
+
+        </section>
+
+        <section class="sheet" id="credits">
+          <ul class="credits">
+            <li><span class="credit-label">壁纸作品</span><span class="credit-value"><a href="https://www.pixiv.net/en/artworks/128996852" target="_blank" rel="noopener noreferrer">https://www.pixiv.net/en/artworks/128996852</a></span></li>
+            <li><span class="credit-label">画师</span><span class="credit-value"><a href="https://www.pixiv.net/en/users/5229572" target="_blank" rel="noopener noreferrer">まふゆ</a></span></li>
+            <li><span class="credit-label">版权</span><span class="credit-value">Copyright 2025 © by まふゆ. All Rights Reserved.</span></li>
+            <li><span class="credit-label">壁纸来源</span><span class="credit-value"><a href="https://api.nekosia.cat/" target="_blank" rel="noopener noreferrer">Nekosia</a></span></li>
+            <li><span class="credit-label">番剧封面</span><span class="credit-value">来自 <a href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">Bilibili</a> 对应番剧页面，详见每张番剧卡片上的链接。</span></li>
+          </ul>
+
+          <p class="muted">壁纸和番剧封面的版权归原作者所有。</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <audio data-music-audio preload="none"></audio>
+  <script src="snow.js" defer></script>
+  <script type="module" src="music.js"></script>
+</body>
+</html>
