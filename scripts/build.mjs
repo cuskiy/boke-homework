@@ -281,6 +281,7 @@ async function main() {
   await copyFile(join(root, 'site', 'style.css'), join(publicDir, 'style.css'));
   await copyFile(join(root, 'site', 'music.js'), join(publicDir, 'music.js'));
   await copyFile(join(root, 'site', 'snow.js'), join(publicDir, 'snow.js'));
+  await copyFile(join(root, 'site', 'CNAME'), join(publicDir, 'CNAME'));
   const colorDir = join(publicDir, 'color');
   await mkdir(colorDir, {recursive: true});
   for (const file of ['theme.js', 'custom.js', 'source-color.js']) {
