@@ -160,6 +160,7 @@ function renderLinks(links) {
       <li><a class="link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
         <img class="link-avatar" src="${escapeHtml(link.avatar)}" alt="" width="40" height="40" loading="lazy" decoding="async">
         <span class="link-main"><strong>${escapeHtml(link.name)}</strong><span>${escapeHtml(link.note)}</span></span>
+        <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
       </a></li>`).join('');
 }
 
