@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "bocchi",
+    "title": "孤独摇滚！",
+    "bilibiliTitle": "孤独摇滚！",
+    "seasonId": 43164,
+    "bilibiliUrl": "https://www.bilibili.com/bangumi/play/ss43164",
+    "coverSource": "https://i0.hdslb.com/bfs/bangumi/image/d9d6284e0919ecfda41981c1f9119f993db62935.jpg",
+    "coverFile": "assets/anime/bocchi.avif",
+    "coverBytes": 36383,
+    "rating": 9.9,
+    "meta": "2022 · 音乐 / 日常",
+    "status": "看过",
+    "note": "社恐吉他手重新组乐队的故事，演出那几段反复看了好几遍。",
+    "fetchedAt": "2026-12-26T08:50:18.426Z"
+  },
+  {
+    "slug": "k-on",
+    "title": "轻音少女",
+    "bilibiliTitle": "轻音少女 第一季",
+    "seasonId": 1172,
+    "bilibiliUrl": "https://www.bilibili.com/bangumi/play/ss1172",
+    "coverSource": "https://i0.hdslb.com/bfs/bangumi/8aa0bfce050c72c6626b63d3093a88527c251026.jpg",
+    "coverFile": "assets/anime/k-on.avif",
+    "coverBytes": 26852,
+    "rating": 9.9,
+    "meta": "2009 · 音乐 / 校园",
+    "status": "重温",
+    "note": "放学后的轻音部，喝茶吃点心的时间比练习还长。",
+    "fetchedAt": "2026-12-26T08:50:19.257Z"
+  },
+  {
+    "slug": "violet",
+    "title": "紫罗兰永恒花园",
+    "bilibiliTitle": "紫罗兰永恒花园",
+    "seasonId": 21542,
+    "bilibiliUrl": "https://www.bilibili.com/bangumi/play/ss21542",
+    "coverSource": "https://i0.hdslb.com/bfs/bangumi/image/6565f297b31fb4a4a0337557033426930c3b88c0.png",
+    "coverFile": "assets/anime/violet.avif",
+    "coverBytes": 24860,
+    "rating": 9.8,
+    "meta": "2018 · 剧情 / 奇幻",
+    "status": "看过",
+    "note": "每集都在帮别人送信，也在慢慢弄懂自己。",
+    "fetchedAt": "2026-12-26T08:50:21.264Z"
+  },
+  {
+    "slug": "dungeon-meshi",
+    "title": "迷宫饭",
+    "bilibiliTitle": "迷宫饭",
+    "seasonId": 47083,
+    "bilibiliUrl": "https://www.bilibili.com/bangumi/play/ss47083",
+    "coverSource": "https://i0.hdslb.com/bfs/bangumi/image/8cf02211c3fefa4eccc7307ca4fab404707d0cf7.png",
+    "coverFile": "assets/anime/dungeon-meshi.avif",
+    "coverBytes": 31493,
+    "rating": 9.8,
+    "meta": "2024 · 奇幻 / 冒险",
+    "status": "在看",
+    "note": "一边打怪一边认真做饭，看饿了。",
+    "fetchedAt": "2026-12-26T08:50:22.277Z"
+  }
+]

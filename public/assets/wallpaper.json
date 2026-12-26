@@ -1,0 +1,43 @@
+{
+  "id": "67f1adc88aebf321a6cc3211",
+  "file": "assets/wallpaper.avif",
+  "source": {
+    "api": "https://api.nekosia.cat/api/v1/images/catgirl",
+    "pixiv": "https://www.pixiv.net/en/artworks/128996852",
+    "direct": "https://i.pximg.net/img-original/img/2025/04/06/00/00/17/128996852_p0.png"
+  },
+  "artist": {
+    "username": "まふゆ",
+    "profile": "https://www.pixiv.net/en/users/5229572"
+  },
+  "copyright": "Copyright 2025 © by まふゆ. All Rights Reserved.",
+  "tags": [
+    "catgirl",
+    "cat-ears",
+    "animal-ears",
+    "cute",
+    "young-girl",
+    "cherry-blossom",
+    "lying-down",
+    "purple-eyes",
+    "sakura",
+    "skirt",
+    "uniform"
+  ],
+  "seedColor": "#E0C7CA",
+  "gradientColors": [
+    "#E0C7CA",
+    "#5C4B98",
+    "#A17E9D"
+  ],
+  "theme": {
+    "variant": "NEUTRAL",
+    "spec": "2025"
+  },
+  "fetchedAt": "2026-12-26T08:50:16.699Z",
+  "wallpaper": {
+    "format": "avif",
+    "bytes": 110450,
+    "fromUrl": "https://cdn.nekosia.cat/images/catgirl/67f1adc88aebf321a6cc3211-compressed.jpg"
+  }
+}
