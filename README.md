@@ -1,7 +1,8 @@
 # Alice 的次元洞
 
-一个无框架、无 JavaScript 的静态个人博客。所有颜色都在构建时按
-Material 2025 NEUTRAL 方案从壁纸种子色算好，写成静态 CSS 变量。
+一个无框架的静态个人博客。所有颜色都在构建时按 Material 2025 NEUTRAL 方案从壁纸种子色算好，写成静态 CSS 变量；页面只在音乐播放、封面取色和飘雪效果中使用少量原生 JavaScript。
+
+线上地址：https://boke.ity.moe/
 
 ## 开发
 
@@ -30,7 +31,7 @@ npm run preview    # 本地预览 public/，默认 http://127.0.0.1:4173/
 
 ## 目录
 
-- `site/`：手写的 HTML 模板、CSS 和 SVG 装饰（没有前端 JavaScript）。
+- `site/`：手写的 HTML 模板、CSS、原生 JS 和 SVG 装饰。
 - `src/theme.ts`：把种子色映射成 Material 角色对应的 CSS 变量并输出 `theme.css`。
 - `src/source-color.ts`：从 RGBA 像素提取主题色的 Material 配方。
 - `src/custom.ts`：iced_material 的 success / warning 自定义颜色角色。
@@ -46,14 +47,13 @@ npm run preview    # 本地预览 public/，默认 http://127.0.0.1:4173/
 
 ## 设计说明
 
-- 页面使用 CSS `:checked` 配合 `:has()` 实现标签页切换，不依赖 JS。
-- 桌面为左侧边栏 + 右侧内容卡片；窄屏改为顶部壁纸留白 + 横向标签栏。
-- 侧边栏、标签栏、内容卡片与按钮都使用半透明背景 + `backdrop-filter` 玻璃效果。
-- 侧边栏个人卡片带壁纸取色的渐变；头像、标题旁有蝴蝶结 / 波浪线装饰。
+- 页面使用 CSS `:checked` 配合 `:has()` 实现标签页切换，切换标签不会中断音乐播放。
+- 桌面为左侧边栏 + 右侧内容卡片；窄屏改为顶部个人信息 + 横向标签栏，标签栏与内容区连成一体并限制阅读宽度。
+- 侧边栏、标签栏和内容卡片都使用半透明背景 + 4px 背景模糊；头像、蝴蝶结和波浪线跟随 Material 主题色。
+- 音乐歌单直接在线播放网易云音乐，点击歌曲时从封面提取种子色并动态更新整套 Material 配色；播放进度条使用圆角轨道和圆形滑块。
 - 番剧卡片使用 B 站封面作为壁纸，叠加渐变；每张卡片带 B 站链接。
-- 所有玻璃、阴影、边框颜色都由 `--md-sys-color-*` 用 `color-mix()` 派生，
-  换壁纸后重新构建即可整体换肤。
-- 只使用标准 CSS（无 `-webkit-*` 前缀），使用 `color-mix()`、`clamp()`、逻辑属性、CSS mask 和 `prefers-color-scheme`。
+- 页面包含 Canvas 飘雪效果，支持 `prefers-reduced-motion`。
+- 所有颜色由 `--md-sys-color-*` 用 `color-mix()` 派生，换壁纸或切歌后即可整体换肤。
 
 ## 许可证
 
