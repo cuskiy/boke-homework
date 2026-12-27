@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="记录动画、音乐和日常的小角落。">
+  <meta name="description" content="次元洞～">
   <link rel="canonical" href="https://boke.ity.moe/">
   <meta property="og:title" content="Alice 的次元洞">
   <meta property="og:description" content="记录动画、音乐和日常的小角落。">
@@ -16,6 +16,14 @@
   <link rel="stylesheet" href="assets/fonts/lxgw-wenkai.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
+  <script>
+    {
+      const saved = localStorage.getItem("scheme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.style.colorScheme = saved;
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- 标签页用隐藏的 radio + CSS :checked 切换，不需要 JS。 -->
@@ -37,6 +45,11 @@
         </span>
         <h1 class="site-title">Alice</h1>
         <p class="site-subtitle">人间有味是清欢</p>
+        <fieldset class="scheme">
+          <label><input class="state" type="radio" name="scheme" id="scheme-auto" checked><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25zM11.5 9.5 9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zm-1.51 3.49L9 15.17l-.99-2.18L5.83 12l2.18-.99L9 8.83l.99 2.18 2.18.99z"></path></svg></label>
+          <label><input class="state" type="radio" name="scheme" id="scheme-light"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"></path></svg></label>
+          <label><input class="state" type="radio" name="scheme" id="scheme-dark"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M14 4c.34 0 .68.02 1.01.07C13.1 6.23 12 9.05 12 12s1.1 5.77 3.01 7.93c-.33.05-.67.07-1.01.07-4.41 0-8-3.59-8-8s3.59-8 8-8m0-2C8.48 2 4 6.48 4 12s4.48 10 10 10c1.82 0 3.53-.5 5-1.35-2.99-1.73-5-4.95-5-8.65s2.01-6.92 5-8.65A10 10 0 0 0 14 2"></path></svg></label>
+        </fieldset>
       </div>
 
       <span class="wave" aria-hidden="true"></span>
@@ -179,6 +192,17 @@
                 <p>以前总觉得日记要有个正式的开头，其实完全不用。今天吃了什么、路上听到哪首歌、哪集动画看哭了，都能写。</p>
                 <p>用 Obsidian 记了一个月，翻回去看居然挺有意思，先继续写着。</p>
               </div>
+            </article>
+            <article class="locked moment" data-payload="2ZX+375ng8fWscOgPGzcaIW/Qo5YCQoYmblpg9VTVpfvCebSGFXKapRFyI4Hso/Nsfado/NVdS/Ybl0TkiZrMFizFuw=">
+              <p>该内容已被加密</p>
+              <details>
+                <summary>解锁</summary>
+                <form class="locked-form">
+                  <input type="password" aria-label="密码" autocomplete="off" required>
+                  <button class="locked-button">确认</button>
+                  <output></output>
+                </form>
+              </details>
             </article>
           </div>
         </section>
@@ -592,5 +616,7 @@
   <audio data-music-audio preload="none"></audio>
   <script src="snow.js" defer></script>
   <script type="module" src="music.js"></script>
+  <script type="module" src="scheme.js"></script>
+  <script type="module" src="lock.js"></script>
 </body>
 </html>

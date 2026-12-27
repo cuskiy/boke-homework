@@ -16,13 +16,29 @@
   --accent: var(--md-sys-color-primary);
   --accent-soft: color-mix(in srgb, var(--md-sys-color-primary) 11%, transparent);
   --hover: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
-  --panel: color-mix(in srgb, var(--md-sys-color-surface) 15%, transparent);
+  --panel: color-mix(in srgb, var(--md-sys-color-surface) 20%, transparent);
 
   --ink: var(--md-sys-color-on-surface);
   --ink-soft: var(--md-sys-color-on-surface-variant);
   /* 装饰用的强调色：壁纸取色。 */
   --accent-2: var(--wallpaper-tint-1, var(--md-sys-color-primary));
   --accent-3: var(--wallpaper-tint-2, var(--md-sys-color-secondary));
+}
+
+:root:has(#scheme-light:checked) {
+  color-scheme: light;
+}
+
+:root:has(#scheme-dark:checked) {
+  color-scheme: dark;
+}
+
+:root:has(#scheme-auto:checked) {
+  color-scheme: light dark;
+}
+
+label:has(.state:checked) {
+  background-color: var(--hover);
 }
 
 *,
@@ -612,6 +628,39 @@ body:has(#tab-credits:checked) #credits {
   font-size: 0.88rem;
   line-height: 1.85;
 }
+
+.locked-button {
+  display: inline-block;
+  padding: 3px 16px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.locked-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+
+  input {
+    padding: 3px 12px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    flex: 1 1 auto;
+  }
+}
+
+.locked :focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline-offset: 1px;
+}
+
 
 /* 友情链接：来自博客的友链，卡片尺寸保持一致。 */
 .links {
@@ -1209,6 +1258,29 @@ body:has(#tab-credits:checked) #credits {
   opacity: 0.9;
 }
 
+.scheme {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  background: color-mix(in srgb, var(--md-sys-color-surface) 14%, transparent);
+  border-radius: 999px;
+  border: none;
+}
+
+.scheme label {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.scheme label:hover {
+  background: var(--hover);
+}
+
 /* 窄屏：顶部个人信息 + 与内容区连成一体的横向标签栏。 */
 @media (width <= 820px) {
   :root {
@@ -1408,6 +1480,7 @@ body:has(#tab-credits:checked) #credits {
     padding: 10px 12px;
   }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   html {

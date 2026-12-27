@@ -81,9 +81,9 @@ function roleVariables(seedArgb, isDark) {
     }
     return variables;
 }
-function declarationBlock(variables, indent = '  ') {
-    return Object.entries(variables)
-        .map(([name, value]) => `${indent}${name}: ${value};`)
+function declarationBlock(light, dark) {
+    return Object.entries(light)
+        .map(([name, value]) => ` ${name}: light-dark(${value}, ${dark[name]});`)
         .join('\n');
 }
 /**
@@ -105,13 +105,7 @@ export function buildThemeCss(seed, gradientColors = []) {
             lines.push(`  --wallpaper-tint-${i + 1}: ${argbToHex(parseHexColor(tint))};`);
         }
     }
-    lines.push(declarationBlock(roleVariables(seedArgb, false), '  '));
-    lines.push('}');
-    lines.push('');
-    lines.push('@media (prefers-color-scheme: dark) {');
-    lines.push('  :root {');
-    lines.push(declarationBlock(roleVariables(seedArgb, true), '    '));
-    lines.push('  }');
+    lines.push(declarationBlock(roleVariables(seedArgb, false), roleVariables(seedArgb, true)));
     lines.push('}');
     lines.push('');
     return lines.join('\n');
